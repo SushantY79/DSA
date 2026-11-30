@@ -18,7 +18,7 @@ while True:
         if len(stack) == 0:
             print("Stack is empty")
         else:
-            print("Deleted:", stack.pop())
+          print("Deleted:", stack.pop())
 
     elif ch == 3:
         print("Stack:", stack)
