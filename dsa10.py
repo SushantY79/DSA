@@ -16,4 +16,4 @@ def binary_search(arr, target):
 
 if __name__ == "__main__":
     numbers = [1, 3, 5, 7, 9, 11]
-    print(binary_search(numbers, 7))  # 3
+    print(binary_search(numbers, 7)) 
