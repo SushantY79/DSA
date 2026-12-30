@@ -13,4 +13,3 @@ print("After popping an element:", stack)
 print("Top element:", stack[-1])
 
 print("Final stack:", stack)
-
