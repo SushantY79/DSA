@@ -1,44 +1,18 @@
-import random
+# DSA: Depth-First Search on a binary tree
 
-class BST:
-    def __init__(self):
-        self.root = None
-
-    def insert(self, value):
-        def insert_node(node, value):
-            if node is None:
-                return {"value": value, "left": None, "right": None}
-            if value < node["value"]:
-                node["left"] = insert_node(node["left"], value)
-            elif value > node["value"]:
-                node["right"] = insert_node(node["right"], value)
-            return node
-
-        self.root = insert_node(self.root, value)
-
-    def search(self, value):
-        node = self.root
-        while node:
-            if value == node["value"]:
-                return True
-            node = node["left"] if value < node["value"] else node["right"]
-        return False
-
-    def inorder(self):
-        def traverse(node):
-            if node:
-                yield from traverse(node["left"])
-                yield node["value"]
-                yield from traverse(node["right"])
-
-        return list(traverse(self.root))
+class Node:
+    def __init__(self, value, left=None, right=None):
+        self.value = value
+        self.left = left
+        self.right = right
 
 
-values = random.sample(range(1, 101), 10)
-tree = BST()
-for value in values:
-    tree.insert(value)
+def inorder(root):
+    if root is None:
+        return []
+    return inorder(root.left) + [root.value] + inorder(root.right)
 
-print("Random values:", values)
-print("Sorted values:", tree.inorder())
-print("Search 42:", tree.search(42))
+
+# Example
+root = Node(4, Node(2, Node(1), Node(3)), Node(6, Node(5), Node(7)))
+print(inorder(root))  # [1, 2, 3, 4, 5, 6, 7]
